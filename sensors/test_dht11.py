@@ -10,6 +10,6 @@ def humidity_temperature_sensor():
         humi, temp = sensor.read()
         print(f"DHT11  Humidity {humi:.1f}%  Temperature {temp:.1f}°C")
         time.sleep(1)
-except KeyboardInterrupt:
-    print("\n sensor stopped !!")
+    except KeyboardInterrupt:
+        print("\n sensor stopped !!")
 
