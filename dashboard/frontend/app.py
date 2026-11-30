@@ -34,15 +34,14 @@ date = datetime.now().strftime("%a %d %b %Y")
 
 date_content = [date, ]
 date_col1, date_col2 = top_col2.columns(2)
-date_col1.badge("Device online", width="stretch", color="green")
+st.badge("Device online", width="stretch", color="green")
 date_col2.subheader(f":blue[{date}]", text_alignment="right",)
 
 #different pages
 
 # side bar
 home = st.Page("app.py", title="🏠Home", default=True)
-page1 = st.Page("page_1.py", title="📄Page 1")
-page2 = st.Page("page_2.py", title="📄Page 2")
+
 
 # Navigation
 #pg = st.navigation([home, page1, page2])
@@ -149,19 +148,15 @@ with st.container(border=True):
         st.subheader("Recent Events")
 
     with col2:
-        st.caption("View all →")
-
+        if 
     st.divider()
 
     for time, description, value in recent_events:
-
         col1, col2 = st.columns([3, 1])
-
-
         with col1:
             st.write(description)
 
         with col2:
             st.caption(value)
-
+            
         st.divider()
