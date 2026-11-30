@@ -8,3 +8,5 @@ project name : sleep monitor (SOMNIA)
 !!!!!the sensors programs will only work on raspberry pi not any locan computer
 
 x
+
+Bonjour js la (marc)
