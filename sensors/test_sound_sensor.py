@@ -17,18 +17,19 @@ class GroveSoundSensor:
 
 Grove = GroveSoundSensor
 
+def sound_sensor():
+    def main():
+        if len(sys.argv) < 2:
+            print('Usage: {} adc_channel'.format(sys.argv[0]))
+            sys.exit(1)
 
-def main():
-    if len(sys.argv) < 2:
-        print('Usage: {} adc_channel'.format(sys.argv[0]))
-        sys.exit(1)
+        sensor = GroveSoundSensor(int(sys.argv[1]))
 
-    sensor = GroveSoundSensor(int(sys.argv[1]))
-
-    print('Detecting sound...')
-    while True:
-        print('Sound value: {0}'.format(sensor.sound))
-        time.sleep(.3)
+        print('Detecting sound...')
+        while True:
+            print('Sound value: {0}'.format(sensor.sound))
+            time.sleep(.3)
+    return main
 
 if __name__ == '__main__':
     main()

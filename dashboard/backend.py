@@ -2,11 +2,15 @@ from collections import deque
 from datetime import datetime
 import threading
 import time
-
+from sensors.test_dht11 import humidity_temperature_sensor
+from sensors.test_light_sensor import light_sensor
+from sensors.test_sound_sensor import sound_sensor
 from fastapi import FastAPI
 from grove.adc import ADC
 import seeed_dht
 import uvicorn
+
+humi, temp = humidity_temperature_sensor()
 
 app = FastAPI()
 
