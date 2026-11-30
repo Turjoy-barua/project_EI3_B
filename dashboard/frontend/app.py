@@ -148,7 +148,7 @@ with st.container(border=True):
         st.subheader("Recent Events")
 
     with col2:
-        if 
+        st.caption("hotie")
     st.divider()
 
     for time, description, value in recent_events:
