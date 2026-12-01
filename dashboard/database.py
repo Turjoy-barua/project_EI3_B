@@ -74,4 +74,3 @@ def recuperer_moyennes():
     return dict(res)
 
 
-init_db()
