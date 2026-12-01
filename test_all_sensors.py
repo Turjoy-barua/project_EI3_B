@@ -12,9 +12,10 @@ sound = test_sound_sensor.sound_sensor()
 
 print(temp, humi, light, sound)
 
+database.get_connection()
 database.init_db()
 
 for x in range(20):
-    database.inserer_mesure(temp, humi, light, sound)
+    database.inserer_mesure(temp, humi, light, 100)
     
 
