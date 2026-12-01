@@ -3,7 +3,7 @@ import pandas as pd
 from numpy.random import default_rng as rng
 from datetime import datetime
 
-
+import view_all_database
 
 
 
@@ -148,7 +148,9 @@ with st.container(border=True):
         st.subheader("Recent Events")
 
     with col2:
-        st.caption("hotie")
+        if st.button("View all ->"):
+            st.switch_page("dashboard/frontend/view_all_database.py")
+            
     st.divider()
 
     for time, description, value in recent_events:
