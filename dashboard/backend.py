@@ -11,7 +11,8 @@ import seeed_dht
 import uvicorn
 
 humi, temp = humidity_temperature_sensor()
-
+light = light_sensor()
+sound = sound_sensor()
 app = FastAPI()
 
 # --- Hardware Configuration ---
