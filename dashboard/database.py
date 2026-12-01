@@ -40,9 +40,7 @@ def inserer_mesure(temperature: float, humidite: float, lumiere: int, son: int):
             """
             INSERT INTO mesures_capteurs (date_heure, temperature, humidite, lumiere, son)
             VALUES (?, ?, ?, ?, ?)
-            """,
-            (maintenant, temperature, humidite, lumiere, son),
-        )
+            """,(maintenant, temperature, humidite, lumiere, son))
 
 
 def recuperer_dernieres_mesures(limite: int = 20):
