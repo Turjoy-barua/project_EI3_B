@@ -1,7 +1,7 @@
 from dashboard import database
-import test_dht11
-import test_light_sensor
-import test_sound_sensor
+from sensors import test_dht11
+from sensors import test_light_sensor
+from sensors import test_sound_sensor
 
 
 
