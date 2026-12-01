@@ -12,4 +12,5 @@ def humidity_temperature_sensor():
         time.sleep(1)
     except KeyboardInterrupt:
         print("\n sensor stopped !!")
+        return (humi, temp)
 
