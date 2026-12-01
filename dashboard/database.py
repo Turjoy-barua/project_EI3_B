@@ -70,3 +70,6 @@ def recuperer_moyennes():
             FROM mesures_capteurs
         """).fetchone()
     return dict(res)
+
+
+init_db()

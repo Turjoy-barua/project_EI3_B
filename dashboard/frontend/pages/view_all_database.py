@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 from numpy.random import default_rng as rng
 from datetime import datetime
+from datetime import datetime
+import sqlite3
 
-
-
-
+import sqlalchemy
 
 
 page_element="""
@@ -35,6 +35,29 @@ date = datetime.now().strftime("%a %d %b %Y")
 date_content = [date, ]
 date_col1, date_col2 = top_col2.columns(2)
 st.badge("Device online", width="stretch", color="green")
-date_col2.subheader(f":blue[{date}]", text_alignment="right",)
+
+
+# database connection (local)
+
+
+
+DB_NAME = "somnia.db"
+
+
+# initialize connection
+conn = sqlalchemy.connection(DB_NAME, type="sql")
+
+df = conn.query('SELECT * from mytable;', ttl=600)
+
+
+
+print(df)
+# Print results.
+for row in df.itertuples():
+    st.write(f"{row.name} has a :{row.pet}:")
+
+
+
+
 
 #different pages
