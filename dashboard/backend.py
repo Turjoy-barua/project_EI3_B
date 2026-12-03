@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from grove.adc import ADC
 import seeed_dht
 import uvicorn
+import database
 
 humi, temp = humidity_temperature_sensor()
 light = light_sensor()
@@ -51,6 +52,8 @@ def sensor_polling_loop():
     """Background thread that reads all 3 Grove sensors every second."""
     log_event("Monitoring started", "", "🟢")
 
+    tempSur1min, humiSur1min, lightSur1min, soundSur1min = [],[],[],[]
+    minute_au_début = time.time()
     while True:
         try:
             humi, temp = dht_sensor.read()
@@ -76,6 +79,28 @@ def sensor_polling_loop():
                         log_event("Noise peak detected", f"{sound_val} units", "🟣")
                     if temp - prev_temp >= 0.5:
                         log_event("Temperature increase", f"+{round(temp - prev_temp, 1)} °C", "🔵")
+
+                # Test insertion dans la base de données
+                # Note a moi = ça insère toutes les mesures toutes les secondes.
+                #tempSur1min, humiSur1min, lightSur1min, soundSur1min
+                tempSur1min.append(float(temp))
+                humiSur1min.append(float(humi))
+                lightSur1min.append(int(light))
+                soundSur1min.append(int(sound))
+
+            # Vérifie si ça fait bien 1 min qu'on attends (sup ou égal parce que c des float)
+            if time.time() - minute_au_début >= 60:
+                
+                MoyTemp = round(sum(tempSur1min) / len(tempSur1min), 1) # changer verifier les val?
+                MoyHumi = round(sum(humiSur1min) / len(humiSur1min), 1)
+                MoyLight = round(sum(lightSur1min) / len(lightSur1min))
+                MoySound = round(sum(soundSur1min) / len(soundSur1min))
+
+                database.inserer_mesure(MoyTemp,MoyHumi,MoyLight,MoySound)
+
+                print("Les valeurs sont dans la base de données", MoyTemp,MoyHumi,MoyLight,MoySound)
+                minute_au_début = time.time()
+                tempSur1min, humiSur1min, lightSur1min, soundSur1min = [],[],[],[]
 
         except Exception as e:
             print(f"Sensor read error: {e}")
