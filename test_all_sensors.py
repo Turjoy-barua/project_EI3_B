@@ -1,14 +1,14 @@
 from dashboard import database
-from sensors import test_dht11
-from sensors import test_light_sensor
-from sensors import test_sound_sensor
+from sensors import dht11
+from sensors import light_sensor
+from sensors import sound_sensor
 
 
 
 
-temp, humi = test_dht11.humidity_temperature_sensor()
-light = test_light_sensor.light_sensor()
-sound = test_sound_sensor.sound_sensor()
+temp, humi = dht11.humidity_temperature_sensor()
+light = light_sensor.light_sensor()
+sound = sound_sensor.sound_sensor()
 
 
 
