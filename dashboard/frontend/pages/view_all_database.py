@@ -46,7 +46,8 @@ DB_NAME = "somnia.db"
 from sqlalchemy import create_engine, inspect
 
 #import pandas
-import pandas as pd
+import pandas as pd 
+
 
 #read sql-murder-mystery.db datdabse using create_engine
 engine = create_engine('sqlite:///somnia.db')
