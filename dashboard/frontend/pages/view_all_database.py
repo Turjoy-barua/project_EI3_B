@@ -5,9 +5,6 @@ from datetime import datetime
 from datetime import datetime
 import sqlite3
 
-
-
-
 page_element='''
 <style>
 .stApp {
@@ -35,37 +32,50 @@ date = datetime.now().strftime("%a %d %b %Y")
 date_content = [date, ]
 date_col1, date_col2 = top_col2.columns(2)
 st.badge("Device online", width="stretch", color="green")
+"""
 
- """
 # database connection (local)
 
+import streamlit as st
+import pandas as pd
+import sqlite3
+
+st.title("Somnia Database Explorer")
+
+conn = sqlite3.connect("somnia.db")
+
+table = pd.read_sql_query()
 
 
-DB_NAME = "somnia.db"
-#import create_engine from sqlalchemy
-from sqlalchemy import create_engine, inspect
+tables = pd.read_sql_query(
+    "SELECT name FROM sqlite_master WHERE type='table'",
+    conn
+)["name"].tolist()
 
-#import pandas
-import pandas as pd 
+if tables:
+    selected_table = st.selectbox(
+        "Select a database table",
+        tables
+    )
 
+    # Read selected table
+    df = pd.read_sql_query(
+        f'SELECT * FROM "{selected_table}"',
+        conn
+    )
 
-#read sql-murder-mystery.db datdabse using create_engine
-engine = create_engine('sqlite:///somnia.db')
+    st.subheader(f"Table: {selected_table}")
 
-#connect to database eninge
-db_connect = engine.connect()
-#view tables in sql-murder-mystery database using table_names() method
-inspector = inspect(engine)
-db_tables = inspector.get_table_names()
+    # Display table
+    st.dataframe(
+        df,
+        use_container_width=True,
+        hide_index=True
+    )
 
-#print table names in database
-print(db_tables)
+    st.write(f"Total records: {len(df)}")
 
+else:
+    st.warning("No tables found in database.")
 
-""" # Print results.
-for row in df.itertuples():
-    st.write(f"{row.name} has a :{row.pet}:")
- """
-
-
-#different pages
+conn.close()

@@ -2,7 +2,6 @@ import streamlit as st
 import pandas as pd
 from numpy.random import default_rng as rng
 from datetime import datetime
-from dashboard import database
 
 
 
@@ -62,13 +61,6 @@ delta = round(data[-1], 2)
 col1, col2, col3, col4 = st.columns(4, gap="medium", border=True)
 
 
-dic_valeurs = database.recuperer_dernieres_mesures()
-
-
-
-dicoo = {1: keyzero, 2: keyone, 3: keytwo}
-
-print(dicoo[1])
 
 
 with col1:
@@ -113,6 +105,8 @@ Sensors_condition = [
     ("Sound", "Off"),
     ("Light", "Online")
 ]
+
+
 with col2:
     st.subheader("Tonight's activity")
     activity_container = st.container(border=True)
