@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from numpy.random import default_rng as rng
 from datetime import datetime
+from dashboard import database
 
 
 
@@ -21,8 +22,8 @@ background-attachment: fixed;
 st.markdown(page_element, unsafe_allow_html=True)
 
 st.set_page_config( # --> configuring the page
-    page_title="weatherlive",
-    page_icon="🌦️",
+    page_title="Somnia",
+    page_icon="💤",
     layout="wide",
 )
 # top bar
@@ -59,6 +60,16 @@ delta = round(data[-1], 2)
 
 
 col1, col2, col3, col4 = st.columns(4, gap="medium", border=True)
+
+
+dic_valeurs = database.recuperer_dernieres_mesures()
+
+
+
+dicoo = {1: keyzero, 2: keyone, 3: keytwo}
+
+print(dicoo[1])
+
 
 with col1:
     st.metric("Temperature", "21.5 °C", "+0.2 °C",
