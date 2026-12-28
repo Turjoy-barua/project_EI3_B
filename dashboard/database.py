@@ -43,7 +43,7 @@ def inserer_mesure(temperature: float, humidite: float, lumiere: int, son: int):
         
 
 
-def recuperer_dernieres_mesures(limite: int = 20):
+def recuperer_dernieres_mesures(limite: int = 10):
     with get_connection() as conn:
         lignes = conn.execute(
             """
