@@ -24,4 +24,4 @@ source .venv/bin/activate
 
 for x in range(20):
     print(temp, humi, light, sound)
-    database.inserer_mesure(temp, humi, light, 100)
+    database.inserer_mesure(temp, humi, light, sound)
