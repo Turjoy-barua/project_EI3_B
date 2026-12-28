@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from numpy.random import default_rng as rng
 from datetime import datetime
+import database
 
 
 
@@ -63,6 +64,10 @@ col1, col2, col3, col4 = st.columns(4, gap="medium", border=True)
 
 
 
+
+
+
+
 with col1:
     st.metric("Temperature", "21.5 °C", "+0.2 °C",
               chart_data=[1,2,3,2,1,5],
@@ -93,25 +98,29 @@ with col1:
     st.line_chart(df)
 
 
-summmary = [
+summary = [
     ("Environment condition", "Good"),
     ("Monitoring duration", "8H"),
     ("Average temperature", "25°C"),
     ("Average sound intensity", "19 units"),
     ("Average humidity", "20%")
 ]
+
+#crée une fonction pour dire si le capteur marche bien ou pas
+
+#crée 5 fonction pour summary 
+
+
 Sensors_condition = [
     ("Temp & Hum", "Online"),
     ("Sound", "Off"),
     ("Light", "Online")
 ]
-
-
 with col2:
     st.subheader("Tonight's activity")
     activity_container = st.container(border=True)
     with activity_container:
-            for description, value in summmary:
+            for description, value in summary:
                 summ_col1, summ_col2 = st.columns([3, 1])
                 with summ_col1:
                             st.write(description)

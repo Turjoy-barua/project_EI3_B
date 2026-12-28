@@ -12,8 +12,15 @@ sound = sound_sensor.sound_sensor()
 
 
 
+
 database.get_connection()
 database.init_db()
+
+
+source .venv/bin/activate
+
+
+
 
 for x in range(20):
     print(temp, humi, light, sound)

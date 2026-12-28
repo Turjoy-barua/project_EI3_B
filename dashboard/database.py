@@ -58,6 +58,8 @@ def recuperer_dernieres_mesures(limite: int = 10):
     return [dict(ligne) for ligne in reversed(lignes)]
 
 
+
+
 def recuperer_moyennes(): # - Pas utilisée noralement mais je la garde au cas ou je me serais trompé
     with get_connection() as conn:
         res = conn.execute("""
@@ -70,6 +72,9 @@ def recuperer_moyennes(): # - Pas utilisée noralement mais je la garde au cas o
             FROM mesures_capteurs
         """).fetchone()
     return dict(res)
+
+
+
 
 
 init_db()
