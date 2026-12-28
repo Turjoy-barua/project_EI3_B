@@ -42,7 +42,7 @@ def inserer_mesure(temperature: float, humidite: float, lumiere: int, son: int):
             """,(maintenant, temperature, humidite, lumiere, son))
 
 
-def recuperer_dernieres_mesures(limite: int = 20):
+def recuperer_dernieres_mesures(limite: int = 10):
     with get_connection() as conn:
         lignes = conn.execute(
             """
@@ -57,7 +57,7 @@ def recuperer_dernieres_mesures(limite: int = 20):
     return [dict(ligne) for ligne in reversed(lignes)]
 
 
-# def recuperer_moyennes(): - Pas utilisée noralement mais je la garde au cas ou je me serais trompé
+def recuperer_moyennes():
     with get_connection() as conn:
         res = conn.execute("""
             SELECT
