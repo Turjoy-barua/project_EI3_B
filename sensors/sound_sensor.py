@@ -18,7 +18,7 @@ class GroveSoundSensor:
 Grove = GroveSoundSensor
 
 
-def main():
+def sound_sensor():
     if len(sys.argv) < 2:
         print('Usage: {} adc_channel'.format(sys.argv[0]))
         sys.exit(1)
@@ -31,5 +31,5 @@ def main():
         time.sleep(.3)
 
 if __name__ == '__main__':
-    main()
+    sound_sensor()
 

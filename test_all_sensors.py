@@ -17,7 +17,7 @@ database.get_connection()
 database.init_db()
 
 
-source .venv/bin/activate
+
 
 
 
