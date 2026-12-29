@@ -1,4 +1,4 @@
-import math
+import math # Inutile
 import sys
 import time
 from grove.adc import ADC
@@ -6,17 +6,25 @@ from grove.adc import ADC
 
 class GroveSoundSensor:
 
-    def __init__(self, channel):
+    def __init__(self, channel): # , address=0x08):
         self.channel = channel
-        self.adc = ADC()
+        self.adc = ADC()  # ADC(address=address)
 
     @property
     def sound(self):
         value = self.adc.read(self.channel)
         return value
+    
+    #def sound(self):
+     #   return int(self.adc.read(self.channel))
 
 Grove = GroveSoundSensor
 
+        """
+def read_sound(channel=2, address=0x08):
+    sensor = GroveSoundSensor(channel=channel, address=address)
+    return sensor.sound
+        """
 
 def sound_sensor():
     if len(sys.argv) < 2:
@@ -31,5 +39,6 @@ def sound_sensor():
         time.sleep(.3)
 
 if __name__ == '__main__':
-    sound_sensor()
+    sound_sensor() # Entrée du programme, si le fichier est exécuté directement, 
+    #on appelle la fonction sound_sensor() pour démarrer la détection du son.
 
