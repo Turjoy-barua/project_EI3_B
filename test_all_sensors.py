@@ -4,14 +4,6 @@ from sensors import dht11, light_sensor, sound_sensor
 SOUND_CHANNEL = 2
 
 
-temp, humi = dht11.humidity_temperature_sensor()
-light = light_sensor.light_sensor()
-sound = sound_sensor.sound_sensor()
-
-# Retirer les 3 lignes au-dessus
-
-
-
 database.get_connection()
 database.init_db()
 
