@@ -44,7 +44,7 @@ st.title("Somnia Database Explorer")
 
 conn = sqlite3.connect("somnia.db")
 
-table = pd.read_sql_query()
+
 
 
 tables = pd.read_sql_query(
