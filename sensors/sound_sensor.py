@@ -20,11 +20,11 @@ class GroveSoundSensor:
 
 Grove = GroveSoundSensor
 
-"""
+
 def read_sound(channel=2, address=0x08):
     sensor = GroveSoundSensor(channel=channel, address=address)
     return sensor.sound
-        """
+
 
 def sound_sensor():
     if len(sys.argv) < 2:

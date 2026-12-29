@@ -22,7 +22,7 @@ database.init_db()
 
 
 for _ in range(20):
-    """
+
     humi, temp = dht11.humidity_temperature_sensor()
     light = light_sensor.light_sensor()
     sound = sound_sensor.read_sound(SOUND_CHANNEL)
@@ -32,3 +32,4 @@ for _ in range(20):
     # if temp is not None and humi is not None:
     database.inserer_mesure(temp, humi, light, sound)
     # time.sleep(1)
+    """
