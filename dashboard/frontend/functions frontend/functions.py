@@ -2,18 +2,60 @@
 #from sensors import light_sensor
 #from sensors import sound_sensor
 
-import sys
-sys.path.insert(0, "/dashboard")
-import database
+from dashboard.database import recuperer_dernieres_mesures
 
 
 
-dic_valeurs = database.recuperer_dernieres_mesures()
+dic_valeurs = recuperer_dernieres_mesures()
 
 print(dic_valeurs)
 
 def av_temp(n):
-    pass
+    """
+    Fonction qui calcule la moyenne des n dernières mesures de température.
+    """
+    if len(dic_valeurs) < n:
+        return None  # Pas assez de mesures pour calculer la moyenne
+    temp_sum = sum(mesure['temperature'] for mesure in dic_valeurs[-n:])
+    return temp_sum / n
+
+def av_hum(n):
+    """
+    Fonction qui calcule la moyenne des n dernières mesures d'humidité.
+    """
+    if len(dic_valeurs) < n:
+        return None  # Pas assez de mesures pour calculer la moyenne
+    hum_sum = sum(mesure['humidity'] for mesure in dic_valeurs[-n:])
+    return hum_sum / n
+
+
+def av_light(n):
+    """
+    Fonction qui calcule la moyenne des n dernières mesures de luminosité.
+    """
+    if len(dic_valeurs) < n:
+        return None  # Pas assez de mesures pour calculer la moyenne
+    light_sum = sum(mesure['light'] for mesure in dic_valeurs[-n:])
+    return light_sum / n
+
+
+def av_sound(n):
+    """
+    Fonction qui calcule la moyenne des n dernières mesures de bruit.
+    """
+    if len(dic_valeurs) < n:
+        return None  # Pas assez de mesures pour calculer la moyenne
+    sound_sum = sum(mesure['sound'] for mesure in dic_valeurs[-n:])
+    return sound_sum / n
+
+def get_last_measure():
+    """
+    Fonction qui retourne la dernière mesure enregistrée.
+    """
+    if not dic_valeurs:
+        return None  # Aucune mesure disponible
+    return dic_valeurs[-1]
+    
 
 
 
