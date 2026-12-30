@@ -4,11 +4,11 @@
 
 import sys
 sys.path.insert(0, "/dashboard")
-import database
+from dashboard.database import recuperer_dernieres_mesures
 
 
 
-dic_valeurs = database.recuperer_dernieres_mesures()
+dic_valeurs = recuperer_dernieres_mesures()
 
 print(dic_valeurs)
 
