@@ -1,7 +1,6 @@
 #from sensors import dht11
 #from sensors import light_sensor
 #from sensors import sound_sensor
-
 from dashboard.database import recuperer_dernieres_mesures
 
 
@@ -9,6 +8,7 @@ from dashboard.database import recuperer_dernieres_mesures
 dic_valeurs = recuperer_dernieres_mesures()
 
 print(dic_valeurs)
+
 
 def av_temp(n):
     """
@@ -18,6 +18,7 @@ def av_temp(n):
         return None  # Pas assez de mesures pour calculer la moyenne
     temp_sum = sum(mesure['temperature'] for mesure in dic_valeurs[-n:])
     return temp_sum / n
+
 
 def av_hum(n):
     """
@@ -47,6 +48,7 @@ def av_sound(n):
         return None  # Pas assez de mesures pour calculer la moyenne
     sound_sum = sum(mesure['sound'] for mesure in dic_valeurs[-n:])
     return sound_sum / n
+
 
 def get_last_measure():
     """

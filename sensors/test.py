@@ -1,36 +1,16 @@
-
-import math
-import sys
 import time
-from grove.adc import ADC
+from smbus2 import SMBus
+
+bus = SMBus(1)
+address = 0x08
+channel = 2  
+
+print("Detecting sound...")
 
 
-class GroveSoundSensor:
+while True:
+    data = bus.read_i2c_block_data(address, 0x10 + channel, 2)
+    value = data[0] | (data[1] << 8)
 
-    def __init__(self, channel):
-        self.channel = channel
-        self.adc = ADC()
-
-    @property
-    def sound(self):
-        value = self.adc.read(self.channel)
-        return value
-
-Grove = GroveSoundSensor
-
-
-def main():
-    if len(sys.argv) < 2:
-        print('Usage: {} adc_channel'.format(sys.argv[0]))
-        sys.exit(1)
-
-    sensor = GroveSoundSensor(int(sys.argv[1]))
-
-    print('Detecting sound...')
-    while True:
-        print('Sound value: {0}'.format(sensor.sound))
-        time.sleep(.3)
-
-if __name__ == '__main__':
-    main()
-
+    print(f"Sound value: {value} mV")
+    time.sleep(0.3)
