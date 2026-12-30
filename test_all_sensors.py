@@ -12,7 +12,6 @@ database.init_db()
 
 
 
-
 for _ in range(20):
 
     humi, temp = dht11.humidity_temperature_sensor()
