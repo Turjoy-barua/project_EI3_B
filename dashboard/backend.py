@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from grove.adc import ADC
 import seeed_dht
 import uvicorn
-import database
+from dashboard import database
 
 humi, temp = humidity_temperature_sensor()
 light = light_sensor()
@@ -85,11 +85,11 @@ def sensor_polling_loop():
                 #tempSur1min, humiSur1min, lightSur1min, soundSur1min
                 tempSur1min.append(float(temp))
                 humiSur1min.append(float(humi))
-                lightSur1min.append(int(light))
-                soundSur1min.append(int(sound))
+                lightSur1min.append(int(light_val))
+                soundSur1min.append(int(sound_val)) # fix de cet erreur (prenait pas les valeurs a jour)
 
             # Vérifie si ça fait bien 1 min qu'on attends (sup ou égal parce que c des float)
-            if time.time() - minute_au_début >= 60:
+            if time.time() - minute_au_début >= 60 and tempSur1min:git status
                 
                 MoyTemp = round(sum(tempSur1min) / len(tempSur1min), 1) # changer verifier les val?
                 MoyHumi = round(sum(humiSur1min) / len(humiSur1min), 1)
