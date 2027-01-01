@@ -39,10 +39,11 @@ st.badge("Device online", width="stretch", color="green")
 import streamlit as st
 import pandas as pd
 import sqlite3
-
+from pathlib import Path
+DB_NAME = Path(__file__).resolve().parent.parent.parent.parent.joinpath("somnia.db")
 st.title("Somnia Database Explorer")
 
-conn = sqlite3.connect("somnia.db")
+conn = sqlite3.connect(DB_NAME)
 
 
 

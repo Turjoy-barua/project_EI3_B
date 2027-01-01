@@ -1,11 +1,14 @@
 #import uvicorn
 #mport mysql.connector
-
+from pathlib import Path
 from datetime import datetime
 import sqlite3
-DB_NAME = "somnia.db"
 
 
+DB_NAME = Path(__file__).resolve().parent.parent.joinpath("somnia.db")
+#Pour la ligne du dessus en gros le fichier somnia db doit avoir un chemin fixe sinon ça fonctionne pas
+#donc Path le crée et le 1er parent c'est le dossier dashboard et le 2e c'est le dossier projet
+#resolve() c'est pour le chemin complet
 def get_connection():
     # check_same_thread=False permet d'utiliser la connexion avec FastAPI et le thread des capteurs
     conn = sqlite3.connect(DB_NAME, check_same_thread=False)
