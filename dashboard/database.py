@@ -46,9 +46,9 @@ def init_db():
         CREATE TABLE IF NOT EXISTS classement_nuits ( 
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 piecess INTEGER NOT NULL,
-                note FLOAT NOT NULL,
+                note FLOAT,
                 debut_nuit TEXT NOT NULL,
-                fin_nuit TEXT NOT NULL,
+                fin_nuit TEXT,
                 commentaire TEXT,
                 FOREIGN KEY (piecess) REFERENCES pieces(id)
                     )
@@ -71,10 +71,40 @@ def creer_piece(nom: str):
     Permet de nommer la pièce dans laquelle on va poser le rasbery
     """
     with get_connection() as conn:
-        conn.execute("""
-            INSERT INTO pieces (nom) VALUES (?)""", (nom,)
-        ) 
+        verif_double = conn.execute(
+                "SELECT ? FROM pieces",
+                (nom,),
+            )
+        if verif_double.fetchone() is None:
+            conn.execute("""
+                INSERT INTO pieces (nom) VALUES (?)""", (nom,)) 
+        else:
+            return f"La pièce existe déjà"
 
+print(creer_piece("chambre"))
+def noter_piece_stade_1(piece_selectionnee):
+    """Fonction qui prend en charge le premier clique et insert dans la base de donnée
+    une ligne avec l'heure de départ et la salle choisie sans plus
+    piece_selectionnee doit être absolument une piece qui est dans le tableau
+    le bouton doit proposer des choix uniquement dans le tableau et quand on clique
+    ça appelle cette fonction"""
+    maintenant = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # ajouter une vérification pour que ce soit obligatoirement une clé existante qui est séléctionnée
+    with get_connection() as conn:
+        conn.execute("""
+            INSERT INTO classement_nuits (piecess, debut_nuit) VALUES (?,?)""",
+            (piece_selectionnee, maintenant)
+        )
+ 
+###def noter_piece_stade_2(piece_selectionnee):
+    #Objectif -> récuperer l'heure actuelle
+    #         -> Récuperer les valeurs humidité etc
+    #         -> Récuperer la note de l'utilisateur
+    #         -> Récuperer le commentaire
+    # Peut-être d'abord stopper puis demander a l'utilisateur d'écrire
+    # puis tout enregistrer dans le tableau ?
+    # si qlq lis ça ce sera dans la page ma_nuit
+ 
 
 def recuperer_dernieres_mesures(limite: int = 10):
     with get_connection() as conn:
