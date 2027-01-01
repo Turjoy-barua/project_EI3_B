@@ -19,4 +19,3 @@ for _ in range(20):
     if temp is not None and humi is not None:
         database.inserer_mesure(temp, humi, light, sound)
     time.sleep(1)
-  
