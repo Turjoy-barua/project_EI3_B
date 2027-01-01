@@ -4,8 +4,10 @@ import streamlit as st
 
 pages = {
     "Dashboard": [
-        st.Page("/Users/turjoybarua/Documents/project_EI3_B/dashboard/frontend/pages/home.py", title="Dashboard"),
-        st.Page("/Users/turjoybarua/Documents/project_EI3_B/dashboard/frontend/pages/view_all_database.py", title="View All Events"),
+        st.Page("pages/home.py", title="Dashboard"),
+        st.Page("pages/homecopy_test.py", title="Dashboard TEST WORKING ?"), # a enlever
+        st.Page("pages/ma_nuit.py", title="Ma Nuit"),
+        st.Page("pages/view_all_database.py", title="View All Events"),
     ],
 }
 
