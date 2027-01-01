@@ -89,7 +89,7 @@ def sensor_polling_loop():
                 soundSur1min.append(int(sound_val)) # fix de cet erreur (prenait pas les valeurs a jour)
 
             # Vérifie si ça fait bien 1 min qu'on attends (sup ou égal parce que c des float)
-            if time.time() - minute_au_début >= 60 and tempSur1min:git status
+            if time.time() - minute_au_début >= 60 and tempSur1min:
                 
                 MoyTemp = round(sum(tempSur1min) / len(tempSur1min), 1) # changer verifier les val?
                 MoyHumi = round(sum(humiSur1min) / len(humiSur1min), 1)

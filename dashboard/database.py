@@ -34,6 +34,28 @@ def init_db():
             ON mesures_capteurs (date_heure)
         """)
 
+        # La table pour les salles
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS pieces (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nom TEXT NOT NULL)
+        """)
+
+        # La table pour les nuits
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS classement_nuits ( 
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                piecess INTEGER NOT NULL,
+                note FLOAT NOT NULL,
+                debut_nuit TEXT NOT NULL,
+                fin_nuit TEXT NOT NULL,
+                commentaire TEXT,
+                FOREIGN KEY (piecess) REFERENCES pieces(id)
+                    )
+        """)
+
+# ajouter un moyen de savoir quels valeurs appartiennent a quels pieces !!
+
 
 def inserer_mesure(temperature: float, humidite: float, lumiere: int, son: int):
     maintenant = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -43,7 +65,15 @@ def inserer_mesure(temperature: float, humidite: float, lumiere: int, son: int):
             INSERT INTO mesures_capteurs (date_heure, temperature, humidite, lumiere, son)
             VALUES (?, ?, ?, ?, ?)
             """,(maintenant, temperature, humidite, lumiere, son))
-        
+
+def creer_piece(nom: str):
+    """
+    Permet de nommer la pièce dans laquelle on va poser le rasbery
+    """
+    with get_connection() as conn:
+        conn.execute("""
+            INSERT INTO pieces (nom) VALUES (?)""", (nom,)
+        ) 
 
 
 def recuperer_dernieres_mesures(limite: int = 10):
